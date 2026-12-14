@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Explicador de Texto com IA",
+  "version": "1.0",
+  "description": "Explica trechos selecionados usando IA diretamente na página.",
+  "permissions": ["contextMenus", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost:11434/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
